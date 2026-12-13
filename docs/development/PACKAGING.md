@@ -80,7 +80,7 @@ use `Build.ps1`, which always creates the verified archive.
 The installable directory is always `Clipboard Resurrection - OG NG AE`.
 Test archives are `Clipboard Resurrection - OG NG AE - build N.zip`.
 Release archives are `Clipboard Resurrection - OG NG AE - Major.Minor.Patch.zip`.
-Use `Build.ps1 -Release -ReleaseVersion 3.0.0` for a release. Omitting the release
+Use `Build.ps1 -Release -ReleaseVersion 3.0.1` for a release. Omitting the release
 version prompts for it; the value must match the configured product version.
 Release archives retain the internal build identity in their build records.
 

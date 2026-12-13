@@ -5,7 +5,7 @@ objects into reusable patterns. Select objects, save a pattern, and paste it
 relative to the Clipboard tool's position and rotation. You can also move,
 rotate, scale, restore the size of, or scrap a selection.
 
-The product version is **3.0.0**. Internal build numbers identify matched DLL
+The product version is **3.0.1**. Internal build numbers identify matched DLL
 and script sets independently of the product version. The tracked counters in
 [`config`](config) record the current candidate and last completed package.
 
@@ -80,7 +80,7 @@ the pipeline does not install into Fallout 4 or a mod manager.
 
 The deployment folder is `Clipboard Resurrection - OG NG AE`. Test ZIPs append
 ` - build N`; release ZIPs append ` - Major.Minor.Patch`. Use
-`Build.ps1 -Release -ReleaseVersion 3.0.0` for a release; omitting the version
+`Build.ps1 -Release -ReleaseVersion 3.0.1` for a release; omitting the version
 prompts for it. The requested release version must match the configured product
 version. See the build guide for tool-path arguments and version validation.
 

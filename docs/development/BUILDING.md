@@ -2,7 +2,7 @@
 
 The maintained native source is in `src/native/`; CMake configuration and the
 product-version source, `vcpkg.json`, are at the repository root. The current
-product version is **3.0.0**. The tracked counters in `config/` record the
+product version is **3.0.1**. The tracked counters in `config/` record the
 candidate and last completed local package; the build selects the next unused
 number automatically. A source checkout is not an installable mod.
 
@@ -168,9 +168,9 @@ The deployment helper holds a checkout-wide build lock and runs these steps:
 The installable folder is always `Clipboard Resurrection - OG NG AE` inside
 `dist/build-N/`. Test ZIPs use `Clipboard Resurrection - OG NG AE - build N.zip`.
 
-For a release, run `Build.ps1 @build -Release -ReleaseVersion 3.0.0`, substituting
+For a release, run `Build.ps1 @build -Release -ReleaseVersion 3.0.1`, substituting
 the intended product version. The ZIP is named
-`Clipboard Resurrection - OG NG AE - 3.0.0.zip`, without the internal build number.
+`Clipboard Resurrection - OG NG AE - 3.0.1.zip`, without the internal build number.
 The completed build stays under `dist/build-N/`; a verified byte-for-byte release
 copy and matching `.build.json` are also exported directly under `dist/`.
 
@@ -183,7 +183,7 @@ a new version; the build does not silently relabel different product bytes.
 for noninteractive runs, including release preflight with `-CheckOnly`.
 
 To export an existing verified package without rebuilding, run
-`tools/build/Export-ClipboardRelease.ps1 -ReleaseVersion 3.0.0`. It also prompts
+`tools/build/Export-ClipboardRelease.ps1 -ReleaseVersion 3.0.1`. It also prompts
 if the version is omitted and applies the same format/match checks. The exporter
 recognizes old and new package names, verifies the archive hash, and copies the
 ZIP unchanged. A different existing release ZIP is never overwritten.
@@ -237,6 +237,22 @@ python .\tests\build\Test-PackagePlan.py
 parameter forwarding/order. It never compiles or stages a mod. Portability checks
 and a preflight on an existing installation do not certify a complete build on a
 fresh Windows machine.
+
+The selection-collection regression test consumes Champollion assembly from the
+compiled `ClipboardSelectionMethodGun.pex`. With Champollion on `PATH`, run after
+a Papyrus build:
+
+```powershell
+$selectionChecks = 'build/validation/selection-collection'
+New-Item -ItemType Directory -Force "$selectionChecks/assembly", "$selectionChecks/decompiled" | Out-Null
+Champollion.exe build/papyrus/current/Scripts/ClipboardSelectionMethodGun.pex -a "$selectionChecks/assembly" -p "$selectionChecks/decompiled"
+python tests/papyrus/Test-ClipboardSelectionCollection.py --assembly "$selectionChecks/assembly/ClipboardSelectionMethodGun.pas" --report "$selectionChecks/report.json"
+```
+
+This exercises compiled control flow with engine stubs, including sparse and
+large candidate pools, missing collections, bounded diagnostics, and ownership
+changes during a rebuild. It does not establish live VM scheduling, selection
+latency, hit delivery, or whether a particular modded turret is eligible.
 
 For the manual report-first maintenance helper and protected historical inputs,
 see [repository cleanup](CLEANUP.md). Cleanup is separate from the build pipeline.

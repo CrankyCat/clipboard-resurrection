@@ -104,6 +104,10 @@ add_library(Clipboard SHARED
 	src/native/StartupCallbacks.h
 	src/native/SettingsNumbers.h
 	src/native/ScrapTargets.h
+	src/native/TerminalRelinkState.h
+	src/native/TerminalRelink.h
+	src/native/TerminalRelink.cpp
+	src/native/TerminalRelinkPatch.h
 	src/native/ImportTransform.h
 	src/native/OptionalFiltering.h
 	src/native/OptionalFiltering.cpp
@@ -133,6 +137,9 @@ add_library(Clipboard SHARED
 	src/native/SerializationNames.h
 	src/native/SerializationValues.h
 	src/native/LatentBridge.cpp
+	src/native/ScrapPacing.cpp
+	src/native/ScrapPacing.h
+	src/native/ScrapPacingPolicy.h
 	src/native/ImportFunctors.inl
 	src/native/EngineTaskDispatch.h
 	src/native/ClipboardInputState.h

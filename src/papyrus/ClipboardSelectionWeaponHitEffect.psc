@@ -16,6 +16,6 @@ EndEvent
 
 ; BEGIN GENERATED INTERNAL BUILD
 int Function InternalBuild_ClipboardSelectionWeaponHitEffect() Global
-    return 128
+    return 141
 EndFunction
 ; END GENERATED INTERNAL BUILD

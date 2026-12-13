@@ -18,14 +18,14 @@
   "documents": [
     {
       "source": "docs/user/en/Clipboard-ReadMe.txt",
-      "source_sha256": "d97b5ce5efad19d303a6c76387f1734e6c47e4dd170dd85a910ea6c1b4333a9f",
+      "source_sha256": "9d8277084bb6f740d67c3c27e1d8c18a22f5d51792672aad7bb71fff7b214215",
       "filename": "Clipboard-ReadMe.txt",
       "parts": [
         {
           "key": "$Clipboard_Docs_ReadMe_001"
         },
         {
-          "literal": "\r\n\r\n"
+          "literal": "\n\r\n"
         },
         {
           "key": "$Clipboard_Docs_ReadMe_002"
@@ -260,14 +260,14 @@
     },
     {
       "source": "docs/user/en/Clipboard-Object-Filtering.txt",
-      "source_sha256": "3878f151aaad0b3049a18bfc9dbc928e6d4ff5033ea27d3ae87b75448acafe00",
+      "source_sha256": "388944ef7dff6358cd13ce5163d163bab17163ae18f15df209304ee9b66ef8e1",
       "filename": "Clipboard-Object-Filtering.txt",
       "parts": [
         {
           "key": "$Clipboard_Docs_Filtering_001"
         },
         {
-          "literal": "\r\n\r\n"
+          "literal": "\n\r\n"
         },
         {
           "key": "$Clipboard_Docs_Filtering_002"
@@ -430,14 +430,14 @@
     },
     {
       "source": "docs/user/en/Clipboard-Localization.txt",
-      "source_sha256": "d34b1a6957af4f28ab9807ee03db17ad681143fbee2ca9474d1967b7aa0a6640",
+      "source_sha256": "bbed308b290db40f029611b5194e30c8b86fa39974ca397e48b6002a135c3046",
       "filename": "Clipboard-Localization.txt",
       "parts": [
         {
           "key": "$Clipboard_Docs_Localization_001"
         },
         {
-          "literal": "\r\n\r\n"
+          "literal": "\n\r\n"
         },
         {
           "key": "$Clipboard_Docs_Localization_002"
@@ -486,7 +486,7 @@
     },
     {
       "source": "docs/user/en/CHANGELOG.txt",
-      "source_sha256": "df51d60210f2b24671e6458ba60574893afc08a0e33d59749e217054200c7e27",
+      "source_sha256": "ef636fc17ac55c8f3b056ed295436528603ca7ee083816559b536f61af03007b",
       "filename": "CHANGELOG.txt",
       "parts": [
         {
@@ -496,10 +496,22 @@
           "literal": "\r\n\r\n"
         },
         {
+          "key": "$Clipboard_Docs_Changelog_004"
+        },
+        {
+          "literal": "\n\n"
+        },
+        {
+          "key": "$Clipboard_Docs_Changelog_005"
+        },
+        {
+          "literal": "\n\n"
+        },
+        {
           "key": "$Clipboard_Docs_Changelog_002"
         },
         {
-          "literal": "\r\n\r\n"
+          "literal": "\n\r\n"
         },
         {
           "key": "$Clipboard_Docs_Changelog_003"

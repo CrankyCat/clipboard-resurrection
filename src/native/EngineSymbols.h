@@ -12,6 +12,19 @@
 
 namespace Clipboard::EngineAPI
 {
+    // Optional call-site inventory. Derive from these reviewed relocations and
+    // PE chained-unwind boundaries, then validate decoded CALL and x64 argument
+    // setup. No new executable RVA is used as a runtime fallback. Provenance:
+    // .local/codex/docs/DESTROY_TERMINAL_RELINK135_2026_12_10.md.
+    struct DerivedCallSite
+    {
+        std::uint64_t followingFunctionKey;
+        std::uint64_t targetKey;
+        std::string_view name;
+    };
+    inline constexpr DerivedCallSite kRemovalTerminalRelink{
+        2194998, 2195102, "Workshop extra-data removal -> void TerminalUtils::EstablishTerminalLinks(TESObjectREFR*)" };
+
     struct RequiredID
     {
         std::uint64_t key;  // Stable logical label; never used as a call address.

@@ -220,9 +220,19 @@
     "source_sha256": "beb5969648263f17893f4049bebcdb54f6c0dc53b1ebb547d9bdba638e082ce4"
   },
   {
+    "key": "$Clipboard_Docs_Changelog_004",
+    "text": "3.0.1",
+    "source_sha256": "892bef45a1a5205bfddb7849303ee13093d77185b84931419c334a38bc035672"
+  },
+  {
+    "key": "$Clipboard_Docs_Changelog_005",
+    "text": "- A seleção manual ignora referências de objetos ausentes e registra detalhes de diagnóstico.\n  Os objetos válidos na mesma coleção ainda podem ser selecionados.",
+    "source_sha256": "d14d0b65498cd9240b6abc1475774e942a4ce000b88bdaefc9f5d55b362e8d75"
+  },
+  {
     "key": "$Clipboard_Docs_Filtering_001",
-    "text": "Clipboard Resurrection 3.0.0 — Seleção e importação de objetos",
-    "source_sha256": "99d3205d28bf7342de5701922ee8bf42f4b192e88bb8466a97e4abb43303897a"
+    "text": "Clipboard Resurrection 3.0.1 — Seleção e importação de objetos",
+    "source_sha256": "25fc97ee4023a8f5fa4ff2b5d1d4e16053eefabf6199a28b4c7013f1019d8ef9"
   },
   {
     "key": "$Clipboard_Docs_Filtering_002",
@@ -346,8 +356,8 @@
   },
   {
     "key": "$Clipboard_Docs_Localization_001",
-    "text": "Clipboard Resurrection 3.0.0 — Idiomas",
-    "source_sha256": "e59edcaba60abc33458dee99dbde2832ba9d5ed45bf1c0237438316b92c74c28"
+    "text": "Clipboard Resurrection 3.0.1 — Idiomas",
+    "source_sha256": "e8d62206b8436262f1ff3252d20b18c588085457ca1f1e766de55036660e91e3"
   },
   {
     "key": "$Clipboard_Docs_Localization_002",
@@ -376,8 +386,8 @@
   },
   {
     "key": "$Clipboard_Docs_ReadMe_001",
-    "text": "Clipboard Resurrection 3.0.0",
-    "source_sha256": "13f978e37cffdfc1839735add68b6adc0ef408e0e9ed4d823e9f4bc39b5e1568"
+    "text": "Clipboard Resurrection 3.0.1",
+    "source_sha256": "dbb751dbfe4749e802310a44b170a9919b1c3991b7becace0ea882cc06fa3b62"
   },
   {
     "key": "$Clipboard_Docs_ReadMe_002",

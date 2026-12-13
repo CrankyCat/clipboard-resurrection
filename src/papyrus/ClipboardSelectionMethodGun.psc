@@ -83,12 +83,19 @@ Function RegisterForSelectionHits(bool rebuildList)
 		UnregisterSelectionEvents()
 		return
 	EndIf
+	If !WORKSHOP_OBJECT_COLLECTION
+		ClipboardExtension.LogIssue("Selection hit collection is None; method=" + Self + "; manager=" + GetClipboardManager() + "; tool=" + GetParentTool())
+		UnregisterSelectionEvents()
+		return
+	EndIf
 	If rebuildList
 		ObjectReference[] candidates
+		string poolName = "selected objects"
 		If selectToggle
 			; Gun selection is an explicit manual path. Its candidate pool retains
 			; historical single-reference safeguards but does not apply the broad
 			; automatic transfer filters.
+			poolName = "manual selectable objects"
 			candidates = GetClipboardManager().GetManualSelectableObjectPool()
 		Else
 			candidates = GetClipboardManager().GetSelectedObjects()
@@ -102,7 +109,36 @@ Function RegisterForSelectionHits(bool rebuildList)
 		If !CanHandleGunEvents()
 			return
 		EndIf
-		WORKSHOP_OBJECT_COLLECTION.AddArray(candidates)
+		; AddArray forwards every slot to AddRef, including None. A discovered
+		; reference can become None before the array is consumed.
+		; Check each entry at consumption without imposing a fixed array limit.
+		int candidateCount = 0
+		If candidates
+			candidateCount = candidates.Length
+		EndIf
+		int candidateIndex = 0
+		int skippedCount = 0
+		While candidateIndex < candidateCount
+			If !CanHandleGunEvents()
+				UnregisterSelectionEvents()
+				return
+			EndIf
+			ObjectReference candidate = candidates[candidateIndex]
+			If candidate
+				WORKSHOP_OBJECT_COLLECTION.AddRef(candidate)
+			Else
+				skippedCount += 1
+				; Bound the detail output for a badly damaged pool. Only stringify
+				; available context: never call methods on the missing reference.
+				If skippedCount <= 8
+					ClipboardExtension.LogIssue("Selection hit collection skipped None; pool=" + poolName + "; index=" + candidateIndex + "; count=" + candidateCount + "; method=" + Self + "; manager=" + GetClipboardManager() + "; tool=" + GetParentTool())
+				EndIf
+			EndIf
+			candidateIndex += 1
+		EndWhile
+		If skippedCount > 0
+			ClipboardExtension.LogIssue("Selection hit collection rebuild completed; pool=" + poolName + "; candidates=" + candidateCount + "; skipped None=" + skippedCount + "; method=" + Self)
+		EndIf
 	EndIf
 	; Pool discovery and native registration can yield across tool destruction.
 	If CanHandleGunEvents()
@@ -317,6 +353,6 @@ EndFunction
 
 ; BEGIN GENERATED INTERNAL BUILD
 int Function InternalBuild_ClipboardSelectionMethodGun() Global
-    return 128
+    return 141
 EndFunction
 ; END GENERATED INTERNAL BUILD

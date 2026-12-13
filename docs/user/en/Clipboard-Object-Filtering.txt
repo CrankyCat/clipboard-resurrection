@@ -1,4 +1,4 @@
-﻿Clipboard Resurrection 3.0.0 - Object selection and import
+﻿Clipboard Resurrection 3.0.1 - Object selection and import
 
 SELECTION AND EXPORT
 

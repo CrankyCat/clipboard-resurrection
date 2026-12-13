@@ -43,6 +43,7 @@ namespace Clipboard::RuntimeSymbols
 		Symbol{ REL::ID(1085394, 2267983), "ScrapHeap::Allocate", "include/RE/Bethesda/MemoryManager.h" },
 		Symbol{ REL::ID(923307, 2267984), "ScrapHeap::Deallocate", "include/RE/Bethesda/MemoryManager.h" },
 		Symbol{ REL::ID(1573164, 2267897), "BSReadWriteLock::lock_read", "include/RE/Bethesda/BSLock.h" },
+		Symbol{ REL::ID(1372435, 2267901), "BSReadWriteLock::try_lock_read (Destroy alias inspection)", "include/RE/Bethesda/BSLock.h" },
 		Symbol{ REL::ID(1425657, 2192245), "BSSpinLock::lock (VM attachment snapshot)", "include/RE/Bethesda/BSLock.h" },
 		Symbol{ REL::ID(226372, 2661402), "TESFullName::GetSparseFullNameMap (wrapper applies -0x8)", "include/RE/Bethesda/FormComponents.h" },
 		// Same count engine used by stock GetItemCount/GetComponentCount, with

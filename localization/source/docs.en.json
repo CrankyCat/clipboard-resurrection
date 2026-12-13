@@ -1,16 +1,16 @@
 [
   {
     "key": "$Clipboard_Docs_ReadMe_001",
-    "text": "Clipboard Resurrection 3.0.0",
-    "context": "End-user paragraph/section from Clipboard-ReadMe.txt, section: Clipboard Resurrection 3.0.0. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
+    "text": "Clipboard Resurrection 3.0.1",
+    "context": "End-user paragraph/section from Clipboard-ReadMe.txt, section: Clipboard Resurrection 3.0.1. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
     "protected": [
-      "3.0.0"
+      "3.0.1"
     ]
   },
   {
     "key": "$Clipboard_Docs_ReadMe_002",
     "text": "Clipboard copies groups of settlement objects into reusable patterns. Select\r\nobjects, save a pattern, then paste it relative to the Clipboard tool's position\r\nand rotation. You can also move, rotate, scale, or scrap a selection.",
-    "context": "End-user paragraph/section from Clipboard-ReadMe.txt, section: Clipboard Resurrection 3.0.0. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself."
+    "context": "End-user paragraph/section from Clipboard-ReadMe.txt, section: Clipboard Resurrection 3.0.1. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself."
   },
   {
     "key": "$Clipboard_Docs_ReadMe_003",
@@ -36,8 +36,8 @@
     "context": "End-user paragraph/section from Clipboard-ReadMe.txt, section: INSTALLATION. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
     "protected": [
       "F4SE",
-      "https://www.nexusmods.com/fallout4/mods/42147",
-      "https://www.nexusmods.com/fallout4/mods/108394"
+      "https://www.nexusmods.com/fallout4/mods/108394",
+      "https://www.nexusmods.com/fallout4/mods/42147"
     ]
   },
   {
@@ -274,10 +274,10 @@
   },
   {
     "key": "$Clipboard_Docs_Filtering_001",
-    "text": "Clipboard Resurrection 3.0.0 - Object selection and import",
-    "context": "End-user paragraph/section from Clipboard-Object-Filtering.txt, section: Clipboard Resurrection 3.0.0 - Object selection and import. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
+    "text": "Clipboard Resurrection 3.0.1 - Object selection and import",
+    "context": "End-user paragraph/section from Clipboard-Object-Filtering.txt, section: Clipboard Resurrection 3.0.1 - Object selection and import. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
     "protected": [
-      "3.0.0"
+      "3.0.1"
     ]
   },
   {
@@ -463,21 +463,21 @@
   },
   {
     "key": "$Clipboard_Docs_Localization_001",
-    "text": "Clipboard Resurrection 3.0.0 - Languages",
-    "context": "End-user paragraph/section from Clipboard-Localization.txt, section: Clipboard Resurrection 3.0.0 - Languages. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
+    "text": "Clipboard Resurrection 3.0.1 - Languages",
+    "context": "End-user paragraph/section from Clipboard-Localization.txt, section: Clipboard Resurrection 3.0.1 - Languages. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
     "protected": [
-      "3.0.0"
+      "3.0.1"
     ]
   },
   {
     "key": "$Clipboard_Docs_Localization_002",
     "text": "Clipboard uses the language selected in Fallout 4. The package contains text\r\nfor English, Russian, German, Spanish (Spain), Spanish (Mexico), French,\r\nItalian, Japanese, Polish, Portuguese (Brazil), Simplified Chinese and\r\nTraditional Chinese.",
-    "context": "End-user paragraph/section from Clipboard-Localization.txt, section: Clipboard Resurrection 3.0.0 - Languages. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself."
+    "context": "End-user paragraph/section from Clipboard-Localization.txt, section: Clipboard Resurrection 3.0.1 - Languages. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself."
   },
   {
     "key": "$Clipboard_Docs_Localization_003",
     "text": "All languages share the same plugin, DLL, scripts, settings and patterns.\r\nInstall the complete package, including Strings and Interface, and restart the\r\ngame after changing its language. User-entered text, player names and saved\r\npattern names are not automatically translated.",
-    "context": "End-user paragraph/section from Clipboard-Localization.txt, section: Clipboard Resurrection 3.0.0 - Languages. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
+    "context": "End-user paragraph/section from Clipboard-Localization.txt, section: Clipboard Resurrection 3.0.1 - Languages. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
     "protected": [
       "DLL"
     ]
@@ -485,7 +485,7 @@
   {
     "key": "$Clipboard_Docs_Localization_004",
     "text": "Clipboard's dynamic messages fall back to English if a language or key is\r\nunavailable. Missing MCM catalogs or plugin string tables should be repaired\r\nby reinstalling the complete package; they do not share that fallback.",
-    "context": "End-user paragraph/section from Clipboard-Localization.txt, section: Clipboard Resurrection 3.0.0 - Languages. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
+    "context": "End-user paragraph/section from Clipboard-Localization.txt, section: Clipboard Resurrection 3.0.1 - Languages. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
     "protected": [
       "MCM"
     ]
@@ -493,7 +493,7 @@
   {
     "key": "$Clipboard_Docs_Localization_005",
     "text": "Traditional Chinese includes the game's cn filename alias. Custom zhhans and\r\nzhhant language configurations require matching game settings and fonts.\r\nIf characters appear as boxes, check the fonts used by your game and interface\r\nmods. Report incorrect wording with the game language and affected menu/action.",
-    "context": "End-user paragraph/section from Clipboard-Localization.txt, section: Clipboard Resurrection 3.0.0 - Languages. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
+    "context": "End-user paragraph/section from Clipboard-Localization.txt, section: Clipboard Resurrection 3.0.1 - Languages. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
     "protected": [
       "cn",
       "zhhans",
@@ -503,7 +503,7 @@
   {
     "key": "$Clipboard_Docs_Localization_006",
     "text": "User guides are supplied in all supported languages: the readme,\r\nobject-selection/import guide, language guide and changelog. English guides\r\nare under Docs/clipboard; translations are in its language-code subfolders.",
-    "context": "End-user paragraph/section from Clipboard-Localization.txt, section: Clipboard Resurrection 3.0.0 - Languages. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
+    "context": "End-user paragraph/section from Clipboard-Localization.txt, section: Clipboard Resurrection 3.0.1 - Languages. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
     "protected": [
       "Docs/clipboard"
     ]
@@ -512,6 +512,19 @@
     "key": "$Clipboard_Docs_Changelog_001",
     "text": "Clipboard Resurrection - Changelog",
     "context": "End-user paragraph/section from CHANGELOG.txt, section: Clipboard Resurrection - Changelog. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself."
+  },
+  {
+    "key": "$Clipboard_Docs_Changelog_004",
+    "text": "3.0.1",
+    "context": "End-user paragraph/section from CHANGELOG.txt, section: 3.0.1. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself.",
+    "protected": [
+      "3.0.1"
+    ]
+  },
+  {
+    "key": "$Clipboard_Docs_Changelog_005",
+    "text": "- Manual selection skips missing object references and logs diagnostic details.\n  Valid objects in the same collection can still be selected.",
+    "context": "End-user paragraph/section from CHANGELOG.txt, section: 3.0.1. Preserve paragraph/bullet structure, identifiers/paths, numerical facts and credits; line wrapping may adapt naturally to the target language. Translate the prose naturally; keep canonical English document filenames in translation data, since package generation localizes filenames and their references. Do not translate the canonical GPL license itself."
   },
   {
     "key": "$Clipboard_Docs_Changelog_002",

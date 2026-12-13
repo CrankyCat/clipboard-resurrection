@@ -51,6 +51,7 @@
 #include "RuntimeCompatibility.h"
 #include "RuntimeSymbols.h"
 #include "ScrapTargets.h"
+#include "TerminalRelink.h"
 #include "SelectionGeometry.h"
 #include "ScaleConstraints.h"
 #include "SettingsNumbers.h"
@@ -1535,15 +1536,43 @@ void RemoveShaderEffectToSelection(StaticFunctionTag* base, TESObjectREFR* refOb
 // Deselect all currently selected objects.
 // TODO: Pass the shader as a TESEffectShader initially.
 UInt32 ClearSelection(StaticFunctionTag* base, TESObjectREFR* refObj, TESForm* effectShader) {
+	const bool trace = enableLogging.load();
+	const auto began = trace ? Clipboard::ScrapTiming::Clock::now() : Clipboard::ScrapTiming::Stamp{};
+	const auto toolID = trace && refObj ? refObj->formID : 0;
 	VMArray<TESObjectREFR*> selectedObjs = GetSelectedObjectReferences(base, refObj);
+	const auto enumerateUs = trace ? Clipboard::ScrapTiming::Microseconds(began) : 0;
+	Clipboard::ScrapTiming::Duration unlink, shader;
+	std::uint64_t slowestRowUs{};
+	UInt32 slowestRef{};
 	TESObjectREFR* currentObj;
 
 	for (UInt32 i = 0; i < selectedObjs.Length(); i++) {
 		selectedObjs.Get(&currentObj, i);
-		SetLinkedRef_Native(currentObj, nullptr, clipboardSelectedKeyword);
-		RemoveShaderEffect(base, currentObj, effectShader);
+		const auto referenceID = trace && currentObj ? currentObj->formID : 0;
+		std::uint64_t unlinkUs{}, shaderUs{};
+		{
+			Clipboard::ScrapTiming::Measure measure{ trace ? &unlinkUs : nullptr };
+			SetLinkedRef_Native(currentObj, nullptr, clipboardSelectedKeyword);
+		}
+		{
+			Clipboard::ScrapTiming::Measure measure{ trace ? &shaderUs : nullptr };
+			RemoveShaderEffect(base, currentObj, effectShader);
+		}
+		if (trace) {
+			unlink.Add(unlinkUs);
+			shader.Add(shaderUs);
+			if (unlinkUs + shaderUs > slowestRowUs) { slowestRowUs = unlinkUs + shaderUs; slowestRef = referenceID; }
+		}
 	}
 	SetLinkedRef_Native(refObj, nullptr, clipboardSelectedKeyword);
+	if (trace) {
+		try {
+			logger::info("ClearSelection timing tool={:08X} rows={} total_ms={:.3f} enumerate_ms={:.3f} unlink_ms(sum/max)={:.3f}/{:.3f} shader_stop_ms(sum/max)={:.3f}/{:.3f} shader_over16ms={} slow_ref={:08X} slow_row_ms={:.3f}; native wall only, excludes deferred work",
+				toolID, selectedObjs.Length(), Clipboard::ScrapTiming::Microseconds(began) / 1000.0, enumerateUs / 1000.0,
+				unlink.total / 1000.0, unlink.maximum / 1000.0, shader.total / 1000.0, shader.maximum / 1000.0,
+				shader.over16ms, slowestRef, slowestRowUs / 1000.0);
+		} catch (...) { /* Timing output must not change selection results. */ }
+	}
 	return selectedObjs.Length();
 }
 
@@ -3365,6 +3394,7 @@ void AbandonOwnedInput(StaticFunctionTag*, BSFixedString token) { Clipboard::Inp
 void MessageCallbackImpl(F4SE::MessagingInterface::Message* msg) {
 	if (msg && (msg->type == F4SE::MessagingInterface::kPreLoadGame ||
 		msg->type == F4SE::MessagingInterface::kNewGame)) {
+		Clipboard::TerminalRelink::ResetForLoad();
 		Clipboard::Latent::ResetImportJobs();
 		ResetLegacyCleanupSnapshot();
 		Clipboard::InputService::Reset();
@@ -3583,8 +3613,10 @@ void DisableObjectsLatent(UInt32 stackId, StaticFunctionTag* base, VMArray<TESOb
 		}
 	}
 }
-bool ScrapLatent(UInt32 stackId, TESObjectREFR* refr, TESObjectREFR* akWorkshopRef)
+bool ScrapLatent(UInt32 stackId, TESObjectREFR* refr, TESObjectREFR* akWorkshopRef,
+	Clipboard::ScrapTiming::TargetSample* timing = nullptr)
 {
+	Clipboard::ScrapTiming::Measure resolveTimer{ timing ? &timing->resolveUs : nullptr };
 	if (!refr || refr->IsDeleted()) {
 		return false;
 	}
@@ -3625,6 +3657,7 @@ bool ScrapLatent(UInt32 stackId, TESObjectREFR* refr, TESObjectREFR* akWorkshopR
 		akWorkshopRef = nullptr;
 	}
 	if (!akWorkshopRef) {
+		if (timing) { timing->usedNearestWorkshop = true; }
 		akWorkshopRef = Workshop::FindNearestValidWorkshop(*refr);
 	}
 	if (!isWorkshop(akWorkshopRef)) {
@@ -3636,7 +3669,13 @@ bool ScrapLatent(UInt32 stackId, TESObjectREFR* refr, TESObjectREFR* akWorkshopR
 	}
 	Workshop::ContextData contextData(player);
 	ScopedCurrentWorkshop currentWorkshop{ akWorkshopRef };
-	Clipboard::EngineAPI::ScrapReference(&contextData, refr);
+	if (timing) { timing->workshop = akWorkshopRef->formID; }
+	resolveTimer.Finish();
+	{
+		Clipboard::ScrapTiming::Measure engineTimer{ timing ? &timing->engineUs : nullptr };
+		Clipboard::TerminalRelink::OwnerScope terminalOwner{ akWorkshopRef, workshopItemKeyword };
+		Clipboard::EngineAPI::ScrapReference(&contextData, refr);
+	}
 	return true;
 }
 
@@ -4197,13 +4236,14 @@ public:
 	}
 };
 
-template <auto Function>
+template <auto Function, bool TaskletCallable = false>
 bool BindLegacyStatic(VirtualMachine& vm, std::string_view name)
 {
 	using Native = decltype(BSScript::NativeFunction(
 		kPapyrusClassName, name, &LegacyStaticAdapter<Function>::Invoke, false));
 	auto binding = std::unique_ptr<BSScript::IFunction>{ new GuardedNativeFunction<Native>(
 		kPapyrusClassName, name, &LegacyStaticAdapter<Function>::Invoke, false) };
+	binding->SetCallableFromTasklets(TaskletCallable);
 	if (!Clipboard::PapyrusBinding::Bind(vm, std::move(binding))) {
 		logger::critical("Failed to bind ClipboardExtension.{}; check the matching ClipboardExtension.pex and Papyrus log", name);
 		return false;
@@ -4329,7 +4369,10 @@ bool RegisterFuncsImpl(VirtualMachine* vm)
 	bound &= BindLegacyStatic<Clipboard::Latent::EndImportedPowerProgress>(*vm, "EndImportedPowerProgress");
 	bound &= BindLegacyStatic<Clipboard::Latent::ClearImportedProgress>(*vm, "ClearImportedProgress");
 	bound &= BindLegacyStatic<BeginLegacyCleanup>(*vm, "BeginLegacyCleanup");
-	bound &= BindLegacyStatic<IsLegacyCleanupActive>(*vm, "IsLegacyCleanupActive");
+	// Pure scalar query under Gate's mutex: no references, VM access, engine
+	// calls or nested locks. Gun collection checks it on every row; scheduling
+	// each read on the game thread adds thousands of avoidable VM waits.
+	bound &= BindLegacyStatic<IsLegacyCleanupActive, true>(*vm, "IsLegacyCleanupActive");
 	bound &= BindLegacyStatic<EndLegacyCleanup>(*vm, "EndLegacyCleanup");
 	bound &= BindLegacyStatic<GetLegacyCleanupCandidates>(*vm, "GetLegacyCleanupCandidates");
 	bound &= BindLegacyStatic<IsLegacyCleanupReference>(*vm, "IsLegacyCleanupReference");
@@ -4563,6 +4606,7 @@ extern "C" __declspec(dllexport) bool F4SEAPI F4SEPlugin_Load(const F4SE::LoadIn
 			f4se->RuntimeVersion().string(),
 			recordCount));
 		registration.Commit();
+		(void)Clipboard::TerminalRelink::Install();
 		return true;
 	} catch (const std::exception& error) {
 		try { logger::critical("Clipboard load failed: {}", error.what()); } catch (...) {}

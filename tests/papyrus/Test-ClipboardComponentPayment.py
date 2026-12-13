@@ -50,7 +50,14 @@ class CompiledManager:
             code_match = re.search(r"\.code\s+(.*?)\.endCode", body, re.S)
             if not code_match:
                 continue
-            code = [line.split(";", 1)[0].strip() for line in code_match[1].splitlines()]
+            code = []
+            for line in code_match[1].splitlines():
+                # Assembly comments start at an unquoted semicolon. Diagnostic
+                # string literals may contain semicolons of their own.
+                lexer = shlex.shlex(line, posix=False)
+                lexer.whitespace_split = True
+                lexer.commenters = ";"
+                code.append(" ".join(lexer))
             code = [line for line in code if line]
             return_type = re.search(r"\.return (\S+)", body)[1].lower()
             self.functions[name.lower()] = (params, locals_, code, return_type)
