@@ -1,5 +1,10 @@
 ﻿Clipboard Resurrection - Changelog
 
+3.0.1
+
+- Manual selection skips missing object references and logs diagnostic details.
+  Valid objects in the same collection can still be selected.
+
 3.0.0
 
 - Uses one package for Fallout 4 OG, NG and AE with matching F4SE and the

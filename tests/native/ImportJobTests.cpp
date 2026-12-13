@@ -8,6 +8,7 @@
 #include "SerializationValues.h"
 #include "LegacyCleanupGate.h"
 #include "PerformanceBatchTests.h"
+#include "TerminalRelinkTests.h"
 #include "PowerTaskStateTests.h"
 #include "EnginePowerFunctorTests.h"
 #include "WorkshopProgressTests.h"
@@ -709,6 +710,7 @@ int main()
 	CheckWorkshopNoOps(check);
 	CheckWorkshopAdmission(check);
 	CheckPerformanceBatches(check);
+	CheckTerminalRelink(check);
 	CheckPowerTaskState(check);
 	CheckEnginePowerFunctor(check);
 	CheckWorkshopProgress(check);

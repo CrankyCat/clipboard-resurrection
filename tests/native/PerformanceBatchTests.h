@@ -2,6 +2,9 @@
 #pragma once
 #include "PerformanceBatchState.h"
 #include "ScrapTargetsTests.h"
+#include "ScrapBackpressureTests.h"
+#include "ScrapTimingTests.h"
+#include "ScrapPacingTests.h"
 #include <array>
 #include <functional>
 #include <latch>
@@ -11,6 +14,9 @@
 template<class Check> void CheckPerformanceBatches(Check&& check)
 {
     using namespace Clipboard::PerformanceBatch;
+    CheckScrapBackpressure(check);
+    CheckScrapTiming(check);
+    CheckScrapPacing(check);
     {
         SliceHandoff handoff;
         Progress consumed{ 4 }, worker{ 4 };

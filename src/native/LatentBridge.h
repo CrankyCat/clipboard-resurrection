@@ -2,6 +2,7 @@
 
 #include "LegacyCompat.h"
 #include "ScrapTargets.h"
+#include "ScrapTiming.h"
 
 #include <functional>
 #include <memory>
@@ -53,7 +54,7 @@ namespace Clipboard::Latent
 			bool,
 			PowerCancellation){};
 		ScrapBatch (*snapshotScrap)(const ReferenceArray&){};
-		bool (*scrapTarget)(std::uint32_t, RE::TESObjectREFR*, RE::TESObjectREFR*){};
+		bool (*scrapTarget)(std::uint32_t, RE::TESObjectREFR*, RE::TESObjectREFR*, ScrapTiming::TargetSample*){};
 		bool (*useWorkshopThrottling)(){};
 		VMArray<ImportPlacementRow> (*pastePatternObjectsWithReuse)(std::uint32_t, StaticFunctionTag*, RE::TESObjectREFR*, std::uint32_t){};
 		bool (*enableWorkshopWaitSnapshots)(){};

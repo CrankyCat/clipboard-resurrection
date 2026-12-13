@@ -1,4 +1,4 @@
-﻿Clipboard Resurrection 3.0.0
+﻿Clipboard Resurrection 3.0.1
 
 Clipboard copies groups of settlement objects into reusable patterns. Select
 objects, save a pattern, then paste it relative to the Clipboard tool's position

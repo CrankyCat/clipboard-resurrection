@@ -1,4 +1,4 @@
-﻿Clipboard Resurrection 3.0.0 - Languages
+﻿Clipboard Resurrection 3.0.1 - Languages
 
 Clipboard uses the language selected in Fallout 4. The package contains text
 for English, Russian, German, Spanish (Spain), Spanish (Mexico), French,

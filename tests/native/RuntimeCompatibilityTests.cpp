@@ -10,6 +10,7 @@
 #include "StartupCallbacks.h"
 #include "NativeCallBoundaryChecks.h"
 #include "PapyrusArrayDispatchTests.h"
+#include "TerminalRelinkPatchTests.h"
 
 #include <Windows.h>
 #include <RE/Bethesda/BSLock.h>
@@ -169,6 +170,7 @@ namespace
 
 		using namespace Clipboard;
 		NativeCallBoundaryChecks::Run(require);
+		CheckTerminalRelinkPatch(require);
 		PapyrusArrayDispatchTests::Run(require);
 		// Model F4SE's stored function pointers and its FreeLibrary on load
 		// rejection. Exercise the production lease policy and callback gate,
@@ -639,6 +641,13 @@ namespace
 			inspect("commonlib", symbol.id.ae_id(), symbol.id, symbol.name, Clipboard::RuntimeSymbols::ResolveSymbol(symbol));
 		}
 
+		const auto linkAnchor = Clipboard::EngineAPI::ResolveRequiredSymbol(*Clipboard::EngineAPI::FindRequiredSymbol(Clipboard::EngineAPI::kRemovalTerminalRelink.followingFunctionKey));
+		const auto linkTarget = Clipboard::EngineAPI::ResolveRequiredSymbol(*Clipboard::EngineAPI::FindRequiredSymbol(Clipboard::EngineAPI::kRemovalTerminalRelink.targetKey));
+		const auto linkSite = linkAnchor && linkAnchor.rva && linkTarget && linkTarget.rva ?
+			Clipboard::TerminalRelink::Patch::Find({reinterpret_cast<const std::byte*>(module.base()), module.image_size()},
+				static_cast<std::uint32_t>(*linkAnchor.rva), static_cast<std::uint32_t>(*linkTarget.rva),
+				REL::runtime_family(module.version()) == REL::RuntimeFamily::kOG) : std::nullopt;
+		if (!linkSite) { ++failed; }
 		std::cout << "{\n  \"mode\":\"offline-mapped-pe\",\n  \"executable\":" << JsonString(PathUTF8(path))
 			<< ",\n  \"runtime\":" << JsonString(module.version().string())
 			<< ",\n  \"family\":" << JsonString(Clipboard::RuntimeCompatibility::FamilyName(module.version()))
@@ -648,6 +657,7 @@ namespace
 			<< ",\n  \"engineManifestCount\":" << Clipboard::EngineAPI::kRequiredIDs.size()
 			<< ",\n  \"commonLibManifestCount\":" << Clipboard::RuntimeSymbols::kCommonLibSymbols.size()
 			<< ",\n  \"expectedChecks\":" << expectedChecks << ",\n  \"expectedMismatches\":" << expectedMismatches
+			<< ",\n  \"terminalRelinkCallRva\":" << (linkSite ? linkSite->call : 0)
 			<< ",\n  \"entries\":[" << entries.str() << "\n  ],\n  \"total\":" << total
 			<< ",\n  \"resolved\":" << resolved << ",\n  \"failed\":" << failed << "\n}\n";
 		return failed == 0 ? 0 : 2;

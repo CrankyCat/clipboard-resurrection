@@ -397,6 +397,17 @@ $declared = @([regex]::Matches($papyrus, $declarationPattern) | ForEach-Object {
 $ordinary = @([regex]::Matches($plugin, $ordinaryPattern) | ForEach-Object { $_.Groups[1].Value })
 $latentBindings = @([regex]::Matches($latent, $latentPattern) | ForEach-Object { $_.Groups[1].Value })
 
+# Only the reviewed scalar, mutex-protected cleanup query may opt an ordinary
+# native into VM-worker execution. Engine/reference operations keep the default.
+$workerBindings = @([regex]::Matches($plugin,
+    'BindLegacyStatic<[^>\r\n]+,\s*true>\(\*vm,\s*"([A-Za-z_][A-Za-z0-9_]*)"\)') |
+    ForEach-Object { $_.Groups[1].Value })
+if ($workerBindings.Count -ne 1 -or $workerBindings[0] -cne 'IsLegacyCleanupActive' -or
+    $plugin -notmatch 'template\s*<auto Function, bool TaskletCallable = false>\s*bool BindLegacyStatic' -or
+    $plugin -notmatch 'binding->SetCallableFromTasklets\(TaskletCallable\)') {
+    throw 'Only IsLegacyCleanupActive is reviewed for ordinary native VM-worker execution.'
+}
+
 function Assert-Unique([string[]] $Names, [string] $Description) {
     $duplicates = @($Names | Group-Object -CaseSensitive | Where-Object Count -gt 1 | ForEach-Object Name)
     if ($duplicates.Count -ne 0) {

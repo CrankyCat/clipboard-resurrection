@@ -323,7 +323,7 @@ Function AbandonOwnedInput(string token) Global Native
 
 ; BEGIN GENERATED INTERNAL BUILD
 int Function InternalBuild_ClipboardExtension() Global
-    return 128
+    return 141
 EndFunction
 ; END GENERATED INTERNAL BUILD
 

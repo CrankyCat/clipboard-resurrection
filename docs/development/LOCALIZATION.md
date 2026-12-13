@@ -46,7 +46,7 @@ English deployment documentation lives in `docs/user/en/`:
 
 `localization/metadata/docs-layout.json` uses schema 2 with `translation_status: ready` and all
 eleven non-English locales enabled for documentation. The current English
-catalog has 71 paragraphs.
+catalog has 73 paragraphs.
 Finalize English before translating, then refresh affected translations and
 restore each locale's filename maps when enabling its guides. Do not update
 source hashes while leaving obsolete text in place.
